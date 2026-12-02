@@ -1,58 +1,58 @@
-
 /* ==============================
-   FONTS
+   FONT
 ============================== */
-
 @font-face {
     font-family: "Bobogie";
     src: url("Assets/Bobogie Groovy.otf") format("opentype");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
+/* Keep sizing predictable on every screen */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-/* ==============================
-   PAGE
-============================== */
+html {
+    min-height: 100%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 216, 209, 1) 0%,
+        rgba(212, 185, 237, 1) 50%,
+        rgba(217, 246, 250, 1) 100%
+    );
+}
 
 body {
     font-family: "Bobogie", sans-serif;
-
-    background: linear-gradient(
-        0deg,
-        rgba(217, 246, 250, 1) 0%,
-        rgba(212, 185, 237, 1) 50%,
-        rgba(255, 216, 209, 1) 100%
-    );
-
     color: #333;
-    max-width: 1000px;
-    min-height: 5000px;
+    width: min(100% - 40px, 1000px);
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 20px;
+    padding: 20px 0 50px;
+    background: transparent;
 }
 
-
 /* ==============================
-   HEADINGS
+   HEADINGS AND LINKS
 ============================== */
-
 h1 {
     color: rgb(2, 2, 143);
     text-align: center;
-    font-size: 75px;
+    font-size: clamp(2.6rem, 7vw, 4.7rem);
+    line-height: 1.08;
+    overflow-wrap: break-word;
 }
 
 h2 {
     color: rgb(85, 85, 190);
     text-align: center;
-    font-size: 45px;
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    line-height: 1.2;
 }
-
-
-/* ==============================
-   LINKS
-============================== */
 
 a {
     color: rgb(2, 2, 143);
@@ -65,67 +65,68 @@ a:hover {
 
 .link-container {
     text-align: center;
-    font-size: 50px;
+    font-size: clamp(1.5rem, 5vw, 3.1rem);
 }
 
-
 /* ==============================
-   IMAGES
+   INTRO / HERO
 ============================== */
+.hero {
+    background: linear-gradient(135deg, #f0edf8, #e9f1f7);
+    border-radius: 22px;
+    padding: clamp(20px, 5vw, 35px);
+    margin: 25px auto;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
+}
+
+.hero h1 {
+    color: #44365f;
+    margin: 0 0 15px;
+}
+
+.hero h2 {
+    color: #646078;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    margin: 0;
+}
 
 .center-image {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
-
     width: 80%;
     max-width: 600px;
     height: auto;
-
-    border-radius: 50px;
-    border: 10px solid rgb(19, 3, 39);
-
+    margin: 25px auto;
+    border-radius: 35px;
+    border: 8px solid rgb(19, 3, 39);
     box-shadow: 0 15px 10px rgba(0, 0, 0, 0.3);
 }
 
-
 /* ==============================
-   CONTENT SECTIONS
+   GENERAL CONTENT SECTIONS
 ============================== */
-
-.content-section {
-    background: rgba(255, 255, 255, 0.35);
-    margin: 50px 0;
-    padding: 30px;
-    border-radius: 40px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+.content-section,
+.section {
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(169, 155, 209, 0.5);
+    border-radius: 25px;
+    margin: 30px 0;
+    padding: 28px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
 }
 
 .content-section p {
-    font-size: 26px;
+    font-size: clamp(1.05rem, 2.5vw, 1.6rem);
     line-height: 1.5;
     text-align: center;
 }
 
-
-/* ==============================
-   MAIN TEXT SECTIONS
-============================== */
-
-.section {
-    background: rgba(255, 255, 255, 0.35);
-    border: 1px solid rgba(169, 155, 209, 0.5);
-    border-radius: 25px;
-    padding: 28px;
-    margin: 30px auto;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-}
-
 .section h2 {
-    margin-top: 0;
-    margin-bottom: 22px;
+    margin: 0 0 22px;
     color: #514477;
-    font-size: 35px;
+    font-size: clamp(1.65rem, 4vw, 2.2rem);
 }
 
 .section h3 {
@@ -133,31 +134,32 @@ a:hover {
     margin-top: 24px;
 }
 
+.standalone-heading {
+    color: rgb(85, 85, 190);
+    text-align: center;
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    margin: 45px 0 25px;
+}
 
-/* ==============================
-   PLAIN TEXT CARDS
-   Only direct lists inside sections
-============================== */
-
+/* Plain-text lists only: direct lists inside .section */
 .section > ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 15px;
-
     padding: 0;
+    margin: 20px 0 0;
     list-style: none;
-    margin: 20px 0;
 }
 
 .section > ul > li {
-    background: rgba(255, 255, 255, 0.65);
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.7);
     border: 1px solid rgba(169, 155, 209, 0.5);
     border-radius: 15px;
-
     padding: 18px;
-
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -172,37 +174,9 @@ a:hover {
     margin-bottom: 6px;
 }
 
-
-/* ==============================
-   HERO / INTRODUCTION
-============================== */
-
-.hero {
-    background: linear-gradient(135deg, #f0edf8, #e9f1f7);
-    border-radius: 18px;
-    padding: 35px;
-    margin: 25px auto;
-    text-align: center;
-}
-
-.hero h1 {
-    color: #44365f;
-    margin-top: 0;
-}
-
-.hero h2 {
-    color: #646078;
-    font-weight: 400;
-    line-height: 1.5;
-    font-size: 1.15rem;
-    margin-bottom: 0;
-}
-
-
 /* ==============================
    RESULTS
 ============================== */
-
 .results-box {
     background: rgba(255, 255, 255, 0.5);
     padding: 20px;
@@ -216,106 +190,45 @@ a:hover {
 }
 
 .results-box ul {
-    font-size: 24px;
+    font-size: 1.25rem;
 }
-
-
-/* ==============================
-   COMPARISON LAYOUTS
-============================== */
-
-.song-comparison {
-    display: flex;
-    gap: 30px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.comparison {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-}
-
-
-/* ==============================
-   AUDIO CARDS
-============================== */
-
-.audio-card {
-    flex: 1;
-    min-width: 300px;
-    max-width: 500px;
-
-    margin: 20px auto;
-    padding: 20px;
-
-    background: #f4f4f4;
-    border-radius: 20px;
-
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-}
-
-.audio-image {
-    width: 100%;
-    height: auto;
-    border-radius: 15px;
-}
-
-.audio-content h3 {
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.audio-content audio {
-    width: 100%;
-    max-width: 100%;
-    display: block;
-}
-
 
 /* ==============================
    TABLES
 ============================== */
-
 .table-container {
-    border-radius: 25px;
-    margin: 30px auto;
     width: 100%;
-    overflow-x: auto;
-
+    max-width: 100%;
+    margin: 30px auto;
     padding: 12px;
-    box-sizing: border-box;
-
-    background: rgba(255, 255, 255, 0.4);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.45);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .table-container h3 {
-    font-size: 18px;
-    margin-bottom: 15px;
+    font-size: 1.1rem;
+    margin: 0 0 15px;
     color: rgb(85, 85, 190);
 }
 
 .table-container table {
     width: 100%;
+    min-width: 680px;
     border-collapse: separate;
     border-spacing: 0;
-
     border: 3px solid rgb(125, 117, 190);
     border-radius: 18px;
     overflow: hidden;
-
-    font-size: 20px;
+    font-size: 1rem;
     text-align: left;
-
     background-color: #f1efff;
 }
 
 .table-container th,
 .table-container td {
-    padding: 15px;
+    padding: 12px;
     border-right: 1px solid #c7c1e8;
     border-bottom: 1px solid #c7c1e8;
     vertical-align: top;
@@ -344,25 +257,25 @@ a:hover {
     border-bottom: none;
 }
 
-
 /* ==============================
-   GRAPHS
+   CHART
 ============================== */
-
 .graph-container {
+    width: 100%;
+    margin: 30px auto;
+    padding: 16px;
     background: rgba(255, 255, 255, 0.55);
     border: 2px solid #a99bd1;
     border-radius: 25px;
-
-    padding: 20px;
-
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .graph-container h3 {
     text-align: center;
     color: rgb(85, 85, 190);
-    font-size: 25px;
+    font-size: 1.4rem;
 }
 
 .emotion-chart {
@@ -372,69 +285,143 @@ a:hover {
     height: auto;
 }
 
-
 /* ==============================
-   CONCLUSION
+   COMPARISON AND AUDIO CARDS
 ============================== */
+.song-comparison,
+.comparison {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+}
 
+.audio-card,
+.comparison-card {
+    flex: 1 1 280px;
+    min-width: 0;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(169, 155, 209, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.audio-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+.audio-content h3,
+.comparison-card h3 {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.audio-content audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Keep conclusion visually distinct without changing its list layout */
 .conclusion {
-    background: rgba(238, 237, 248, 0.65);
+    background: rgba(238, 237, 248,  0.72);
     border-color: #dcd8ed;
 }
 
-.standalone-heading {
-    color: rgb(85, 85, 190);
-    text-align: center;
-    font-size: 45px;
-    margin: 50px 0 25px;
-}
-
-.comparison-card {
-    flex: 1;
-    min-width: 250px;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(169, 155, 209, 0.5);
-    border-radius: 20px;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
-}
-
 /* ==============================
-   SMALL SCREENS
+   TABLET / PHONE
 ============================== */
-
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     body {
-        padding: 10px;
+        width: calc(100% - 24px);
+        padding: 12px 0 35px;
     }
 
-    h1 {
-        font-size: 45px;
+    .hero {
+        margin: 12px auto 20px;
+        border-radius: 18px;
     }
 
-    h2 {
-        font-size: 32px;
+    .center-image {
+        width: 94%;
+        border-width: 5px;
+        border-radius: 24px;
     }
 
-    .section {
-        padding: 18px;
-        margin: 18px auto;
-    }
-
-    .section h2 {
-        font-size: 28px;
+    .section,
+    .content-section {
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 20px;
     }
 
     .section > ul {
         grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .section > ul > li {
+        padding: 16px;
+        transform: none;
+    }
+
+    .comparison,
+    .song-comparison {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .audio-card,
+    .comparison-card {
+        width: 100%;
+        max-width: none;
+        flex: none;
+        margin: 10px 0;
+    }
+
+    .graph-container,
+    .table-container {
+        margin: 20px 0;
+        border-radius: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        width: calc(100% - 20px);
+    }
+
+    .section,
+    .content-section {
+        padding: 15px;
     }
 
     .hero {
-        padding: 24px 16px;
+        padding: 20px 14px;
     }
 
-    .audio-card {
-        min-width: 0;
+    .center-image {
         width: 100%;
+    }
+
+    .graph-container {
+        padding: 10px;
+    }
+
+    .table-container {
+        padding: 8px;
+    }
+
+    .audio-card,
+    .comparison-card {
+        padding: 14px;
     }
 }
