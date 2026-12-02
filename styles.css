@@ -1,13 +1,29 @@
+
+/* ==============================
+   FONTS
+============================== */
+
 @font-face {
     font-family: "Bobogie";
-    src: url("Assets/Bobogie\ Groovy.otf");
+    src: url("Assets/Bobogie Groovy.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
 }
+
+
+/* ==============================
+   PAGE
+============================== */
 
 body {
     font-family: "Bobogie", sans-serif;
 
-    background: #d9f6fa;
-    background: linear-gradient(0deg, rgba(217, 246, 250, 1) 0%, rgba(212, 185, 237, 1) 50%, rgba(255, 216, 209, 1) 100%);
+    background: linear-gradient(
+        0deg,
+        rgba(217, 246, 250, 1) 0%,
+        rgba(212, 185, 237, 1) 50%,
+        rgba(255, 216, 209, 1) 100%
+    );
 
     color: #333;
     max-width: 1000px;
@@ -16,17 +32,46 @@ body {
     padding: 20px;
 }
 
-h1{
+
+/* ==============================
+   HEADINGS
+============================== */
+
+h1 {
     color: rgb(2, 2, 143);
     text-align: center;
     font-size: 75px;
 }
 
-h2{
+h2 {
     color: rgb(85, 85, 190);
     text-align: center;
     font-size: 45px;
 }
+
+
+/* ==============================
+   LINKS
+============================== */
+
+a {
+    color: rgb(2, 2, 143);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.link-container {
+    text-align: center;
+    font-size: 50px;
+}
+
+
+/* ==============================
+   IMAGES
+============================== */
 
 .center-image {
     display: block;
@@ -43,51 +88,143 @@ h2{
     box-shadow: 0 15px 10px rgba(0, 0, 0, 0.3);
 }
 
-.link-container{
-    text-align: center;
-    font-size: 50px;
-}
 
-a {
-    color: rgb(2, 2, 143);
-    text-decoration: none;
-}
+/* ==============================
+   CONTENT SECTIONS
+============================== */
 
-a:hover {
-    text-decoration: underline;
-}
-
-.content-section{
-    background: rgba(255,255,255,0.35);
+.content-section {
+    background: rgba(255, 255, 255, 0.35);
     margin: 50px 0;
     padding: 30px;
     border-radius: 40px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
-.content-section p{
+.content-section p {
     font-size: 26px;
     line-height: 1.5;
     text-align: center;
 }
 
-.results-box{
-    background: rgba(255,255,255,0.5);
+
+/* ==============================
+   MAIN TEXT SECTIONS
+============================== */
+
+.section {
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(169, 155, 209, 0.5);
+    border-radius: 25px;
+    padding: 28px;
+    margin: 30px auto;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.section h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #514477;
+    font-size: 35px;
+}
+
+.section h3 {
+    color: #55536e;
+    margin-top: 24px;
+}
+
+
+/* ==============================
+   PLAIN TEXT CARDS
+   Only direct lists inside sections
+============================== */
+
+.section > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+
+    padding: 0;
+    list-style: none;
+    margin: 20px 0;
+}
+
+.section > ul > li {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(169, 155, 209, 0.5);
+    border-radius: 15px;
+
+    padding: 18px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section > ul > li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.12);
+}
+
+.section > ul > li strong {
+    display: block;
+    color: #514477;
+    margin-bottom: 6px;
+}
+
+
+/* ==============================
+   HERO / INTRODUCTION
+============================== */
+
+.hero {
+    background: linear-gradient(135deg, #f0edf8, #e9f1f7);
+    border-radius: 18px;
+    padding: 35px;
+    margin: 25px auto;
+    text-align: center;
+}
+
+.hero h1 {
+    color: #44365f;
+    margin-top: 0;
+}
+
+.hero h2 {
+    color: #646078;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 1.15rem;
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   RESULTS
+============================== */
+
+.results-box {
+    background: rgba(255, 255, 255, 0.5);
     padding: 20px;
     border-radius: 25px;
     max-width: 500px;
     margin: 30px auto;
 }
 
-.results-box h3{
+.results-box h3 {
     text-align: center;
 }
 
-.results-box ul{
+.results-box ul {
     font-size: 24px;
 }
 
-.song-comparison{
+
+/* ==============================
+   COMPARISON LAYOUTS
+============================== */
+
+.song-comparison {
     display: flex;
     gap: 30px;
     justify-content: center;
@@ -102,26 +239,29 @@ a:hover {
     flex-wrap: wrap;
 }
 
+
+/* ==============================
+   AUDIO CARDS
+============================== */
+
 .audio-card {
-    max-width: 700px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+
     margin: 20px auto;
     padding: 20px;
 
     background: #f4f4f4;
     border-radius: 20px;
 
-    flex: 1;
-    min-width: 300px;
-    max-width: 500px;
-
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .audio-image {
     width: 100%;
     height: auto;
     border-radius: 15px;
-    margin-bottom: 15px;
 }
 
 .audio-content h3 {
@@ -133,4 +273,168 @@ a:hover {
     width: 100%;
     max-width: 100%;
     display: block;
+}
+
+
+/* ==============================
+   TABLES
+============================== */
+
+.table-container {
+    border-radius: 25px;
+    margin: 30px auto;
+    width: 100%;
+    overflow-x: auto;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.table-container h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: rgb(85, 85, 190);
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    border: 3px solid rgb(125, 117, 190);
+    border-radius: 18px;
+    overflow: hidden;
+
+    font-size: 20px;
+    text-align: left;
+
+    background-color: #f1efff;
+}
+
+.table-container th,
+.table-container td {
+    padding: 15px;
+    border-right: 1px solid #c7c1e8;
+    border-bottom: 1px solid #c7c1e8;
+    vertical-align: top;
+}
+
+.table-container th {
+    background-color: #c9dafa;
+    color: rgb(45, 48, 112);
+    font-weight: bold;
+}
+
+.table-container tbody tr {
+    background-color: #f1efff;
+}
+
+.table-container tbody tr:nth-child(even) {
+    background-color: #e3eafa;
+}
+
+.table-container th:last-child,
+.table-container td:last-child {
+    border-right: none;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ==============================
+   GRAPHS
+============================== */
+
+.graph-container {
+    background: rgba(255, 255, 255, 0.55);
+    border: 2px solid #a99bd1;
+    border-radius: 25px;
+
+    padding: 20px;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.graph-container h3 {
+    text-align: center;
+    color: rgb(85, 85, 190);
+    font-size: 25px;
+}
+
+.emotion-chart {
+    display: block;
+    width: 100%;
+    min-width: 520px;
+    height: auto;
+}
+
+
+/* ==============================
+   CONCLUSION
+============================== */
+
+.conclusion {
+    background: rgba(238, 237, 248, 0.65);
+    border-color: #dcd8ed;
+}
+
+.standalone-heading {
+    color: rgb(85, 85, 190);
+    text-align: center;
+    font-size: 45px;
+    margin: 50px 0 25px;
+}
+
+.comparison-card {
+    flex: 1;
+    min-width: 250px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(169, 155, 209, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ==============================
+   SMALL SCREENS
+============================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .section {
+        padding: 18px;
+        margin: 18px auto;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+
+    .section > ul {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 24px 16px;
+    }
+
+    .audio-card {
+        min-width: 0;
+        width: 100%;
+    }
 }
